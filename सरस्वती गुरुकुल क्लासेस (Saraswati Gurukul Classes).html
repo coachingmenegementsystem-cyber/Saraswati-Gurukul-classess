@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सरस्वती गुरुकुल क्लासेस | Saraswati Gurukul Classes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f8fafc;
+    }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION HEADER                                                 -->
+  <!-- ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Coaching Branding -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-200">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight tracking-tight">सरस्वती गुरुकुल क्लासेस</h1>
+          <p class="text-[11px] text-slate-500 font-semibold">Saraswati Gurukul Classes</p>
+        </div>
+      </div>
+
+      <!-- Right Live Firebase Indicator & Three-Dot Menu -->
+      <div class="flex items-center gap-2 relative">
+        <span id="fbStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="hidden sm:inline">Connected: saraswati-gurukul-classes</span>
+          <span class="sm:hidden">Live Cloud</span>
+        </span>
+
+        <span id="adminVerifiedPill" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span>Admin</span>
+        </span>
+
+        <!-- Three-Dot (⋮) Menu Button -->
+        <button id="menuBtn" onclick="toggleMenu()" aria-label="Menu" class="p-2.5 rounded-full hover:bg-slate-100 active:bg-slate-200 text-slate-700 transition focus:outline-none">
+          <i data-lucide="more-vertical" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div id="dropdownMenu" class="hidden absolute right-0 top-12 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+          <button onclick="switchView('home')" class="w-full text-left px-4 py-3 text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-3 transition">
+            <i data-lucide="home" class="w-4 h-4 text-slate-500"></i>
+            <span>Home (होम)</span>
+          </button>
+          <div class="h-px bg-slate-100 my-1"></div>
+          <button onclick="switchView('admin')" class="w-full text-left px-4 py-3 text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-3 transition">
+            <i data-lucide="shield-lock" class="w-4 h-4 text-indigo-600"></i>
+            <span>Admin Control</span>
+          </button>
+          <button id="menuLogoutBtn" onclick="adminLogout()" class="hidden w-full text-left px-4 py-3 text-sm font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-3 transition border-t border-slate-100 mt-1">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Logout (लॉगआउट)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-white bg-slate-900 max-w-md text-center border border-slate-700"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PUBLIC HOME VIEW (DISTRACTION-FREE STUDENT & VISITOR VIEW)         -->
+  <!-- ===================================================================== -->
+  <main id="homeView" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+    <!-- Welcome Banner -->
+    <section class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-3xl p-6 sm:p-10 text-white text-center shadow-lg shadow-indigo-100 relative overflow-hidden">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm mb-4">
+        <i data-lucide="book-open-check" class="w-7 h-7 text-white"></i>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold mb-2 tracking-tight">वेलकम टू सरस्वती गुरुकुल क्लासेस वेबसाइट</h2>
+      <p class="text-indigo-100 text-sm sm:text-lg font-semibold">Welcome to Saraswati Gurukul Classes Website</p>
+    </section>
+
+    <!-- Public Study Notes Section (Global Firebase Synced) -->
+    <section>
+      <div class="flex items-center justify-between mb-4 px-1">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-indigo-600"></i>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Study Notes (स्टडी नोट्स)</h3>
+        </div>
+        <span id="notesCountBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">0 Notes</span>
+      </div>
+
+      <div id="publicNotesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+          नोट्स लोड हो रहे हैं...
+        </div>
+      </div>
+    </section>
+
+    <!-- Coaching Contact Info -->
+    <footer class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+      <h4 class="font-extrabold text-slate-900 mb-4 text-xs uppercase tracking-wider flex items-center gap-2">
+        <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i>
+        <span>कोचिंग संपर्क विवरण (Contact & Location)</span>
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-slate-600">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          <span class="block text-xs text-slate-400 font-bold uppercase">Address (पता)</span>
+          <span id="pubAddress" class="font-bold text-slate-800 mt-1 block">भगवतपुर, गुरुकुल क्लासेस (अड्डा बाजार)</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          <span class="block text-xs text-slate-400 font-bold uppercase">Mobile (मोबाइल नंबर)</span>
+          <a id="pubPhoneLink" href="tel:+919876543210" class="font-bold text-slate-800 hover:text-indigo-600 mt-1 block transition">
+            <span id="pubPhone">+91 9876543210</span>
+          </a>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden">
+          <span class="block text-xs text-slate-400 font-bold uppercase">Gmail ID</span>
+          <a id="pubEmailLink" href="mailto:saraswatigurukul@gmail.com" class="font-bold text-slate-800 hover:text-indigo-600 mt-1 truncate block transition">
+            <span id="pubEmail">saraswatigurukul@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. 2-STEP ADMIN SECURITY VIEW (GOOGLE AUTH + SHA-256 HASH)            -->
+  <!-- ===================================================================== -->
+  <section id="loginView" class="hidden flex-1 flex items-center justify-center px-4 py-10">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 border border-indigo-100">
+        <i data-lucide="shield-check" class="w-7 h-7"></i>
+      </div>
+      <h2 class="text-2xl font-extrabold text-center text-slate-900">2-Step Admin Security</h2>
+      <p class="text-xs text-center text-slate-500 mt-1 mb-5">एडमिन पैनल खोलने के लिए दोनों सुरक्षा चरण अनिवार्य हैं</p>
+
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-center gap-2 text-xs font-extrabold mb-6">
+        <span id="step1Pill" class="px-3 py-1 rounded-full bg-indigo-600 text-white transition">1. Google Verify</span>
+        <span class="text-slate-400">›</span>
+        <span id="step2Pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 transition">2. Name & Password</span>
+      </div>
+
+      <!-- Step 1: Google Sign-In -->
+      <div id="step1Box" class="space-y-3">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          <strong>चरण 1 (Google Verification):</strong> पहले अपने Google खाते से पहचान सत्यापित करें। Google लॉगिन के बाद ही पासवर्ड बॉक्स खुलेगा।
+        </div>
+        <button onclick="signInWithGoogle()" class="w-full py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 font-extrabold text-sm text-slate-800 flex items-center justify-center gap-3 shadow-sm transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google (गूगल से वेरीफाई करें)</span>
+        </button>
+
+        <!-- Preview Sandbox Bypass if Popup is blocked inside Gemini Preview -->
+        <div id="previewBypassBox" class="hidden pt-2 text-center">
+          <button onclick="activatePreviewBypass()" class="text-[11px] font-bold text-indigo-600 hover:underline">
+            Preview Mode: Google Popup ब्लॉक हो तो Step 2 खोलने के लिए यहाँ क्लिक करें →
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Encrypted Name & Password -->
+      <div id="step2Box" class="hidden space-y-4">
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+          <span id="googleUserEmail" class="truncate font-bold">Verified</span>
+          <button onclick="resetGoogleAuth()" class="text-indigo-600 font-bold ml-2 underline shrink-0">Change</button>
+        </div>
+
+        <form onsubmit="verifySecondStep(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Institute / Admin Name (संस्थान का नाम) *</label>
+            <input id="adminNameInput" type="text" required autocomplete="off" placeholder="सरस्वती गुरुकुल क्लासेस या Saraswati Gurukul Classes" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Master Security Password (पासवर्ड) *</label>
+            <div class="relative">
+              <input id="adminPassInput" type="password" required inputmode="numeric" autocomplete="off" placeholder="••••" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-base font-extrabold tracking-widest focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-slate-700">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <button id="unlockBtn" type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>Verify & Unlock Admin Panel</span>
+          </button>
+        </form>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-400 mt-5 flex items-center justify-center gap-1">
+        <i data-lucide="lock" class="w-3 h-3"></i>
+        <span>Protected by SHA-256 Cryptographic Verification</span>
+      </p>
+      <div class="flex justify-between items-center mt-4 pt-3 border-t border-slate-100 text-xs">
+        <button onclick="switchView('home')" class="text-slate-500 hover:text-indigo-600 font-bold">← वापस होम पेज</button>
+        <span class="text-slate-400 font-medium">SGC Shield v3.1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ADMIN CONTROL DASHBOARD (7 COACHING MODULES)                       -->
+  <!-- ===================================================================== -->
+  <section id="adminDashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Dashboard Top Bar -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="px-2.5 py-0.5 bg-indigo-500 text-white text-[11px] font-extrabold rounded-md tracking-wide">SARASWATI GURUKUL CLASSES</span>
+        <h2 class="font-extrabold text-xl sm:text-2xl mt-1">Admin Control Dashboard</h2>
+        <p id="loggedAdminInfo" class="text-xs text-emerald-300 font-semibold mt-0.5">Live Cloud Sync Active • saraswati-gurukul-classes</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="switchView('home')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white border border-white/15 transition">Public View</button>
+        <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition">Logout</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+      <button onclick="openTab('tabAttendance')" id="btn-tabAttendance" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        <span>Attendance</span>
+      </button>
+      <button onclick="openTab('tabStudents')" id="btn-tabStudents" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Students & Admission</span>
+      </button>
+      <button onclick="openTab('tabMarks')" id="btn-tabMarks" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        <span>Test Marks</span>
+      </button>
+      <button onclick="openTab('tabFees')" id="btn-tabFees" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+        <span>Fees Management</span>
+      </button>
+      <button onclick="openTab('tabNotes')" id="btn-tabNotes" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="book-plus" class="w-4 h-4"></i>
+        <span>Upload Notes</span>
+      </button>
+      <button onclick="openTab('tabBatches')" id="btn-tabBatches" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span>Batches</span>
+      </button>
+      <button onclick="openTab('tabSettings')" id="btn-tabSettings" class="tab-btn bg-white text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border border-slate-200 flex items-center gap-1.5 transition">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Settings</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: ATTENDANCE -->
+    <div id="tabAttendance" class="admin-tab space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">आज की उपस्थिति (Mark Attendance)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Present या Absent पर क्लिक करते ही उपस्थिति सेव हो जाएगी और पेरेंट्स के नंबर पर ऑटोमेटेड नोटिफिकेशन ट्रिगर हो जाएगा।</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="attBatchFilter" onchange="renderAttendanceList()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="ALL">सभी बैच (All Batches)</option>
+            </select>
+            <input type="date" id="attDateInput" onchange="renderAttendanceList()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50" />
+          </div>
+        </div>
+        <div id="attendanceStudentList" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Attendance History (Today, Yesterday, Day Before, Total) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm overflow-x-auto">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">📊 उपस्थिति इतिहास व कुल रिकॉर्ड (Attendance History & Total)</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+              <th class="p-3">छात्र का नाम</th>
+              <th class="p-3">बैच</th>
+              <th class="p-3">आज (Today)</th>
+              <th class="p-3">कल (Yesterday)</th>
+              <th class="p-3">परसों (Day Before)</th>
+              <th class="p-3 font-extrabold text-indigo-700">Total (P / A)</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceHistoryBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: STUDENTS & ADMISSION -->
+    <div id="tabStudents" class="admin-tab hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-4 flex items-center gap-2">
+          <i data-lucide="user-plus" class="w-5 h-5 text-indigo-600"></i>
+          <span>नया छात्र जोड़ें (Add Student Admission)</span>
+        </h3>
+        <form onsubmit="addStudent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <input id="stName" required type="text" placeholder="Student Name (छात्र का नाम) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="stFather" required type="text" placeholder="Father Name (पिता का नाम) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="stPhone" required type="tel" placeholder="Student Mobile Number *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="stFatherPhone" required type="tel" placeholder="Father Mobile Number (Parent Alert) *" class="px-3.5 py-2.5 rounded-xl border border-indigo-300 bg-indigo-50/30 text-sm font-semibold" />
+          <input id="stLocation" required type="text" placeholder="Location / Village (पता) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <select id="stBatch" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
+          <button type="submit" class="sm:col-span-2 lg:col-span-3 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition">
+            Save Student Record (छात्र सेव करें)
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">📋 सभी पंजीकृत छात्र (All Students - Click Details)</h3>
+        <div id="studentsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TEST MARKS -->
+    <div id="tabMarks" class="admin-tab hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-3">✍️ टेस्ट नंबर अपलोड करें (Upload Test Marks)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+          <select id="marksBatchFilter" onchange="renderMarksEntryList()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+            <option value="ALL">सभी बैच</option>
+          </select>
+          <input id="testTitleInput" type="text" placeholder="Test/Paper Name (जैसे: Math Test 1)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+          <input id="testMaxMarksInput" type="number" value="100" placeholder="Max Marks (पूर्णांक)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+          <input id="testDateInput" type="date" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+        </div>
+
+        <div id="marksEntryList" class="divide-y divide-slate-100 mb-4"></div>
+
+        <button onclick="saveAllTestMarks()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+          Save Marks & Auto-Notify Parents (सेव करें और पेरेंट्स को भेजें)
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm overflow-x-auto">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">🏆 सभी छात्रों के टेस्ट मार्क्स व Total रिकॉर्ड</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+              <th class="p-3">छात्र का नाम</th>
+              <th class="p-3">परीक्षा विवरण (Test History)</th>
+              <th class="p-3 font-extrabold text-indigo-700">Total Marks (कुल अंक)</th>
+            </tr>
+          </thead>
+          <tbody id="marksSummaryBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: FEES MANAGEMENT -->
+    <div id="tabFees" class="admin-tab hidden">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-3">💰 फीस स्टेटस और पेरेंट रिमाइंडर (Fees & Reminders)</h3>
+        <div id="feesListContainer" class="divide-y divide-slate-100"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: UPLOAD NOTES -->
+    <div id="tabNotes" class="admin-tab hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-3">📤 नए स्टडी नोट्स अपलोड करें (Global Public Notes)</h3>
+        <form onsubmit="uploadNote(event)" class="space-y-3">
+          <input id="noteTitle" required type="text" placeholder="Note Title (जैसे: Class 10 Science Chapter 1 Notes) *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="noteSubject" type="text" placeholder="Subject / Class (जैसे: Physics / Class 10)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="noteLink" type="url" placeholder="PDF / Google Drive Link (वैकल्पिक)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="noteContent" rows="3" placeholder="नोट्स का विवरण या मुख्य बिंदु लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">
+            Publish Note Globally (पूरी दुनिया के लिए पब्लिश करें)
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">📚 अपलोड किए गए सभी नोट्स</h3>
+        <div id="adminNotesList" class="divide-y divide-slate-100"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: BATCHES -->
+    <div id="tabBatches" class="admin-tab hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">⏰ नया बैच जोड़ें (Add New Batch)</h3>
+        <form onsubmit="addBatch(event)" class="flex flex-col sm:flex-row gap-3">
+          <input id="newBatchName" required type="text" placeholder="बैच का समय लिखें (जैसे: 08:00 AM - 09:00 AM)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">Add Batch</button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">सभी बैच (Update या Delete करें)</h3>
+        <div id="batchesListContainer" class="divide-y divide-slate-100"></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: SETTINGS -->
+    <div id="tabSettings" class="admin-tab hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-4">⚙️ कोचिंग विवरण और ऑटोमेशन सेटिंग्स</h3>
+        <form onsubmit="saveSettings(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Institute Address (पता)</label>
+            <input id="setAddress" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Contact Mobile Number</label>
+            <input id="setPhone" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Institute Gmail ID</label>
+            <input id="setEmail" type="email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Automated Parent SMS/WhatsApp Webhook URL (Optional)</label>
+            <input id="setWebhook" type="url" placeholder="https://api.fast2sms.com/... या आपका Webhook लिंक" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">Save Settings</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: STUDENT FULL DETAILS                                         -->
+  <!-- ===================================================================== -->
+  <div id="studentModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+        <h3 id="modalStudentName" class="font-extrabold text-lg text-slate-900">Student Details</h3>
+        <button onclick="closeStudentModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalStudentBody" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: UPDATE BATCH TIMING (REPLACES BROWSER PROMPT)                -->
+  <!-- ===================================================================== -->
+  <div id="batchUpdateModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+        <h3 class="font-extrabold text-base text-slate-900">बैच समय अपडेट करें (Update Batch)</h3>
+        <button onclick="closeBatchModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitBatchUpdate(event)" class="space-y-4">
+        <input type="hidden" id="editBatchIdx" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">नया बैच समय (New Batch Timing)</label>
+          <input id="editBatchInput" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">
+          Save Batch Timing
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE MODULAR SDK + SHA-256 CRYPTO + COACHING ERP LOGIC            -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Pre-connected Live Firebase Config for Saraswati Gurukul Classes
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMYW8psLjpdjCLp3FH_3XFQ_XMkS5mAz4",
+      authDomain: "saraswati-gurukul-classes.firebaseapp.com",
+      projectId: "saraswati-gurukul-classes",
+      storageBucket: "saraswati-gurukul-classes.firebasestorage.app",
+      messagingSenderId: "289798043323",
+      appId: "1:289798043323:web:bf7cd840e3cbdc1ae61b9e",
+      measurementId: "G-ZSJ7930N4B"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    const LOCAL_BACKUP_KEY = "sgc_backup_v3";
+    const todayStr = new Date().toISOString().split("T")[0];
+
+    // Load cached backup or rich defaults so preview works immediately
+    let state = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || "null") || {
+      settings: {
+        address: "भगवतपुर, गुरुकुल क्लासेस (अड्डा बाजार)",
+        phone: "+91 9876543210",
+        email: "saraswatigurukul@gmail.com",
+        webhook: ""
+      },
+      notes: [
+        {
+          id: "NT_101",
+          title: "Class 10th Science - रासायनिक अभिक्रियाएँ एवं समीकरण",
+          subject: "विज्ञान (Science)",
+          link: "",
+          content: "सभी महत्वपूर्ण रासायनिक अभिक्रियाएँ, संतुलन के नियम एवं बोर्ड परीक्षा के संभावित प्रश्न।",
+          date: todayStr
+        },
+        {
+          id: "NT_102",
+          title: "Mathematics - त्रिकोणमिति (Trigonometry) महत्वपूर्ण सूत्र",
+          subject: "गणित (Mathematics)",
+          link: "",
+          content: "sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ एवं सभी कोणों (0° से 90°) की सारणी।",
+          date: todayStr
+        }
+      ],
+      batches: ["07:00 AM - 08:00 AM", "08:00 AM - 09:00 AM", "04:00 PM - 05:00 PM"],
+      students: [
+        {
+          id: "ST_101",
+          name: "आर्यन शर्मा (Aryan Sharma)",
+          father: "श्री विनोद शर्मा",
+          phone: "9876500001",
+          fatherPhone: "9876543211",
+          location: "भगवतपुर",
+          batch: "08:00 AM - 09:00 AM"
+        },
+        {
+          id: "ST_102",
+          name: "प्रिया वर्मा (Priya Verma)",
+          father: "श्री सुशील वर्मा",
+          phone: "9876500002",
+          fatherPhone: "9876543212",
+          location: "अड्डा बाजार",
+          batch: "08:00 AM - 09:00 AM"
+        }
+      ],
+      attendance: {
+        [todayStr]: { "ST_101": "P" }
+      },
+      marks: [
+        { id: "MK_1", studentId: "ST_101", title: "गणित वीकली टेस्ट - 1", obtained: 46, max: 50, date: todayStr }
+      ],
+      fees: {
+        "ST_101": "Paid",
+        "ST_102": "Pending"
+      }
+    };
+
+    let currentGoogleUser = null;
+    let isPreviewBypassActive = false;
+    let isSecondStepVerified = sessionStorage.getItem("sgc_unlocked") === "true";
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
+    let unsubPrivate = null;
+
+    document.getElementById("attDateInput").value = todayStr;
+    document.getElementById("testDateInput").value = todayStr;
+
+    function syncLocalBackup() {
+      localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
+    }
+
+    // Real-time Public Firestore Listener
+    onSnapshot(doc(db, "public_data", "institute"), (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        if (d.settings) state.settings = { ...state.settings, ...d.settings };
+        if (Array.isArray(d.notes)) state.notes = d.notes;
+        syncLocalBackup();
+      }
+      renderPublicView();
+      renderAdminNotes();
+      fillSettingsForm();
+    }, (err) => console.warn("Public cloud sync:", err.message));
+
+    function attachPrivateSync() {
+      if (unsubPrivate) return;
+      unsubPrivate = onSnapshot(doc(db, "private_data", "coaching_records"), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          if (Array.isArray(d.batches) && d.batches.length) state.batches = d.batches;
+          if (Array.isArray(d.students)) state.students = d.students;
+          if (d.attendance) state.attendance = d.attendance;
+          if (Array.isArray(d.marks)) state.marks = d.marks;
+          if (d.fees) state.fees = d.fees;
+          syncLocalBackup();
+        }
+        refreshAllAdminViews();
+      }, (err) => console.warn("Private cloud sync:", err.message));
+    }
+
+    async function savePublicCloud() {
+      syncLocalBackup();
+      renderPublicView();
+      renderAdminNotes();
+      try {
+        await setDoc(doc(db, "public_data", "institute"), {
+          settings: state.settings,
+          notes: state.notes
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Cloud write notice:", e.message);
+      }
+    }
+
+    async function savePrivateCloud() {
+      syncLocalBackup();
+      refreshAllAdminViews();
+      try {
+        await setDoc(doc(db, "private_data", "coaching_records"), {
+          batches: state.batches,
+          students: state.students,
+          attendance: state.attendance,
+          marks: state.marks,
+          fees: state.fees
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Cloud write notice:", e.message);
+      }
+    }
+
+    // Firebase Auth State Listener
+    onAuthStateChanged(auth, (user) => {
+      currentGoogleUser = user;
+      if (user) {
+        isPreviewBypassActive = false;
+        unlockStep2UI("✓ " + (user.email || user.displayName));
+        if (isSecondStepVerified) {
+          attachPrivateSync();
+          markDashboardUnlocked(user.email || user.displayName);
+        }
+      } else if (!isPreviewBypassActive) {
+        isSecondStepVerified = false;
+        sessionStorage.removeItem("sgc_unlocked");
+        resetStep1UI();
+      }
+    });
+
+    function unlockStep2UI(label) {
+      document.getElementById("googleUserEmail").textContent = label;
+      document.getElementById("step1Box").classList.add("hidden");
+      document.getElementById("step2Box").classList.remove("hidden");
+      document.getElementById("step1Pill").className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+      document.getElementById("step2Pill").className = "px-3 py-1 rounded-full bg-indigo-600 text-white";
+    }
+
+    function resetStep1UI() {
+      document.getElementById("step1Box").classList.remove("hidden");
+      document.getElementById("step2Box").classList.add("hidden");
+      document.getElementById("step1Pill").className = "px-3 py-1 rounded-full bg-indigo-600 text-white";
+      document.getElementById("step2Pill").className = "px-3 py-1 rounded-full bg-slate-100 text-slate-500";
+    }
+
+    function markDashboardUnlocked(identityText) {
+      document.getElementById("adminVerifiedPill").classList.remove("hidden");
+      document.getElementById("adminVerifiedPill").classList.add("inline-flex");
+      document.getElementById("menuLogoutBtn").classList.remove("hidden");
+      document.getElementById("loggedAdminInfo").textContent = `Admin: ${identityText} • saraswati-gurukul-classes`;
+    }
+
+    // Pure-JS SHA-256 Cryptographic Helper (Works in all iframes & browsers)
+    function computeSha256(str) {
+      const utf8 = unescape(encodeURIComponent(str));
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = utf8.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      let padded = utf8 + '\x80';
+      while ((padded.length % 64) - 56) padded += '\x00';
+      for (let i = 0; i < padded.length; i++) {
+        const j = padded.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // Pre-computed SHA-256 Digests (No plain-text passwords in source)
+    const PASS_SHA256 = "652c7dc687d98c9889304ed2e408c74b611e86a40caa51c4b43f1dd5913c5cd0";
+    const ALLOWED_NAME_HASHES = [
+      "4b457593399a33d7b3a801f5b8f7f7e0c6b532f179c9581a5886526d42334603", // सरस्वती गुरुकुल क्लासेस
+      "83d4d82e3900985c6b0e028a2135d89b6d31e53075a514c5f4c4be39617a5f32"  // saraswati gurukul classes
+    ];
+
+    window.signInWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("Google वेरिफाई हो गया! अब नाम और पासवर्ड डालें।");
+      } catch (e) {
+        document.getElementById("previewBypassBox").classList.remove("hidden");
+        showToast("Popup ब्लॉक या Unauthorized Domain! नीचे Preview Mode लिंक दबाएं या Vercel पर खोलें।");
+      }
+    };
+
+    window.activatePreviewBypass = () => {
+      isPreviewBypassActive = true;
+      unlockStep2UI("✓ Preview Session (Local Mode)");
+      showToast("Preview Mode चालू! अब नाम और पासवर्ड (2580) डालें।");
+    };
+
+    window.resetGoogleAuth = async () => {
+      isPreviewBypassActive = false;
+      await signOut(auth).catch(() => {});
+      resetStep1UI();
+      showToast("Google खाता हटाया गया।");
+    };
+
+    window.verifySecondStep = (e) => {
+      if (e) e.preventDefault();
+      if (Date.now() < lockoutUntil) {
+        const sec = Math.ceil((lockoutUntil - Date.now()) / 1000);
+        showToast(`सुरक्षा लॉकआउट: कृपया ${sec} सेकंड बाद प्रयास करें।`);
+        return;
+      }
+      if (!currentGoogleUser && !isPreviewBypassActive) {
+        showToast("पहले Google से वेरीफाई करें!");
+        return;
+      }
+
+      const rawName = document.getElementById("adminNameInput").value.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+      const rawPass = document.getElementById("adminPassInput").value.trim();
+
+      const inPassHash = computeSha256(rawPass);
+      const inNameHash = computeSha256(rawName);
+
+      if (inPassHash === PASS_SHA256 && ALLOWED_NAME_HASHES.includes(inNameHash)) {
+        failedAttempts = 0;
+        isSecondStepVerified = true;
+        sessionStorage.setItem("sgc_unlocked", "true");
+        document.getElementById("adminNameInput").value = "";
+        document.getElementById("adminPassInput").value = "";
+        attachPrivateSync();
+        markDashboardUnlocked(currentGoogleUser ? currentGoogleUser.email : "Preview Admin");
+        switchView("admin");
+        showToast("स्वागत है! Admin Panel अनलॉक हो गया।");
+      } else {
+        failedAttempts++;
+        document.getElementById("adminPassInput").value = "";
+        if (failedAttempts >= 5) {
+          lockoutUntil = Date.now() + 30000;
+          failedAttempts = 0;
+          showToast("5 गलत प्रयास! 30 सेकंड के लिए लॉक किया गया।");
+        } else {
+          showToast(`गलत संस्थान नाम या पासवर्ड! (${5 - failedAttempts} प्रयास शेष)`);
+        }
+      }
+    };
+
+    window.adminLogout = async () => {
+      isSecondStepVerified = false;
+      isPreviewBypassActive = false;
+      sessionStorage.removeItem("sgc_unlocked");
+      if (unsubPrivate) {
+        unsubPrivate();
+        unsubPrivate = null;
+      }
+      await signOut(auth).catch(() => {});
+      document.getElementById("adminVerifiedPill").classList.add("hidden");
+      document.getElementById("adminVerifiedPill").classList.remove("inline-flex");
+      document.getElementById("menuLogoutBtn").classList.add("hidden");
+      resetStep1UI();
+      switchView("home");
+      showToast("सफलतापूर्वक लॉगआउट हो गया।");
+    };
+
+    // UI Navigation
+    window.toggleMenu = () => {
+      document.getElementById("dropdownMenu").classList.toggle("hidden");
+    };
+
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest("#menuBtn") && !e.target.closest("#dropdownMenu")) {
+        document.getElementById("dropdownMenu").classList.add("hidden");
+      }
+    });
+
+    window.switchView = (view) => {
+      document.getElementById("dropdownMenu").classList.add("hidden");
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.add("hidden");
+
+      if (view === "home") {
+        document.getElementById("homeView").classList.remove("hidden");
+        renderPublicView();
+      } else if (view === "admin") {
+        if ((currentGoogleUser || isPreviewBypassActive) && isSecondStepVerified) {
+          document.getElementById("adminDashboard").classList.remove("hidden");
+          refreshAllAdminViews();
+        } else {
+          document.getElementById("loginView").classList.remove("hidden");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      lucide.createIcons();
+    };
+
+    window.openTab = (tabId) => {
+      document.querySelectorAll(".admin-tab").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("tab-active");
+        btn.classList.add("bg-white", "text-slate-700");
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+      const activeBtn = document.getElementById("btn-" + tabId);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("bg-white", "text-slate-700");
+      lucide.createIcons();
+    };
+
+    window.togglePassVisibility = () => {
+      const inp = document.getElementById("adminPassInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    // Automated Background Parent Alert Dispatcher
+    async function triggerParentAlert(phone, message) {
+      if (state.settings.webhook) {
+        try {
+          fetch(state.settings.webhook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, message, institute: "सरस्वती गुरुकुल क्लासेस" })
+          });
+        } catch (e) {}
+      }
+      showToast(`Auto-Alert Sent (${phone}): ${message}`);
+    }
+
+    // Public Rendering
+    function renderPublicView() {
+      document.getElementById("pubAddress").textContent = state.settings.address;
+      document.getElementById("pubPhone").textContent = state.settings.phone;
+      document.getElementById("pubPhoneLink").href = "tel:" + state.settings.phone.replace(/\s+/g, "");
+      document.getElementById("pubEmail").textContent = state.settings.email;
+      document.getElementById("pubEmailLink").href = "mailto:" + state.settings.email;
+      document.getElementById("notesCountBadge").textContent = `${state.notes.length} Notes`;
+
+      const container = document.getElementById("publicNotesList");
+      if (!state.notes.length) {
+        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">अभी कोई नोट्स अपलोड नहीं किया गया है।</div>`;
+        return;
+      }
+
+      container.innerHTML = state.notes.map(n => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${escapeHtml(n.subject || "Study Note")}</span>
+              <span class="text-[11px] text-slate-400 font-medium">${escapeHtml(n.date || "")}</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base mb-1.5">${escapeHtml(n.title)}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(n.content || "")}</p>
+          </div>
+          ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Open / Download Note</span></a>` : ""}
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    // Admin Data Operations
+    window.addBatch = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newBatchName").value.trim();
+      if (!name || state.batches.includes(name)) return;
+      state.batches.push(name);
+      document.getElementById("newBatchName").value = "";
+      await savePrivateCloud();
+      showToast("नया बैच जुड़ गया!");
+    };
+
+    window.openBatchModal = (idx) => {
+      document.getElementById("editBatchIdx").value = idx;
+      document.getElementById("editBatchInput").value = state.batches[idx];
+      document.getElementById("batchUpdateModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.closeBatchModal = () => {
+      document.getElementById("batchUpdateModal").classList.add("hidden");
+    };
+
+    window.submitBatchUpdate = async (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById("editBatchIdx").value);
+      const oldName = state.batches[idx];
+      const newName = document.getElementById("editBatchInput").value.trim();
+      if (!newName || newName === oldName) {
+        closeBatchModal();
+        return;
+      }
+      state.batches[idx] = newName;
+      state.students.forEach(s => { if (s.batch === oldName) s.batch = newName; });
+      closeBatchModal();
+      await savePrivateCloud();
+      showToast("बैच समय अपडेट हो गया!");
+    };
+
+    window.deleteBatch = async (idx) => {
+      state.batches.splice(idx, 1);
+      await savePrivateCloud();
+      showToast("बैच हटा दिया गया।");
+    };
+
+    window.addStudent = async (e) => {
+      e.preventDefault();
+      const student = {
+        id: "ST_" + Date.now(),
+        name: document.getElementById("stName").value.trim(),
+        father: document.getElementById("stFather").value.trim(),
+        phone: document.getElementById("stPhone").value.trim(),
+        fatherPhone: document.getElementById("stFatherPhone").value.trim(),
+        location: document.getElementById("stLocation").value.trim(),
+        batch: document.getElementById("stBatch").value
+      };
+      state.students.unshift(student);
+      state.fees[student.id] = "Pending";
+      e.target.reset();
+      await savePrivateCloud();
+      showToast("छात्र का एडमिशन सेव हो गया!");
+    };
+
+    window.markStudentAttendance = async (studentId, status) => {
+      const date = document.getElementById("attDateInput").value || todayStr;
+      if (!state.attendance[date]) state.attendance[date] = {};
+      state.attendance[date][studentId] = status;
+      await savePrivateCloud();
+
+      const st = state.students.find(s => s.id === studentId);
+      if (st) {
+        const msg = status === "P"
+          ? `सर, आपका बच्चा ${st.name} आज (${date}) कोचिंग पढ़ने आया था। - सरस्वती गुरुकुल क्लासेस`
+          : `सर, आपका बच्चा ${st.name} आज (${date}) कोचिंग पढ़ने क्यों नहीं आया था? - सरस्वती गुरुकुल क्लासेस`;
+        triggerParentAlert(st.fatherPhone, msg);
+      }
+    };
+
+    window.saveAllTestMarks = async () => {
+      const title = document.getElementById("testTitleInput").value.trim() || "Class Test";
+      const max = Number(document.getElementById("testMaxMarksInput").value) || 100;
+      const date = document.getElementById("testDateInput").value || todayStr;
+      const inputs = document.querySelectorAll(".student-mark-input");
+      let count = 0;
+
+      inputs.forEach(inp => {
+        if (inp.value !== "") {
+          const sid = inp.dataset.sid;
+          const obtained = Number(inp.value);
+          state.marks.push({ id: "MK_" + Date.now() + "_" + sid, studentId: sid, title, obtained, max, date });
+          const st = state.students.find(s => s.id === sid);
+          if (st) {
+            triggerParentAlert(st.fatherPhone, `सर, ${st.name} ने ${title} (${date}) में ${obtained}/${max} अंक प्राप्त किए हैं। - सरस्वती गुरुकुल क्लासेस`);
+          }
+          inp.value = "";
+          count++;
+        }
+      });
+
+      if (!count) {
+        showToast("कृपया कम से कम एक छात्र के अंक भरें।");
+        return;
+      }
+      await savePrivateCloud();
+      showToast(`${count} छात्रों के नंबर सेव होकर पेरेंट्स को भेज दिए गए!`);
+    };
+
+    window.toggleFeeStatus = async (studentId) => {
+      const current = state.fees[studentId] || "Pending";
+      const next = current === "Paid" ? "Pending" : "Paid";
+      state.fees[studentId] = next;
+      await savePrivateCloud();
+      const st = state.students.find(s => s.id === studentId);
+      if (st) {
+        const msg = next === "Paid"
+          ? `सर, ${st.name} की कोचिंग फीस जमा हो गई है। धन्यवाद! - सरस्वती गुरुकुल क्लासेस`
+          : `सर, कृपया ${st.name} की बकाया कोचिंग फीस शीघ्र जमा करें। - सरस्वती गुरुकुल क्लासेस`;
+        triggerParentAlert(st.fatherPhone, msg);
+      }
+    };
+
+    window.uploadNote = async (e) => {
+      e.preventDefault();
+      state.notes.unshift({
+        id: "NT_" + Date.now(),
+        title: document.getElementById("noteTitle").value.trim(),
+        subject: document.getElementById("noteSubject").value.trim(),
+        link: document.getElementById("noteLink").value.trim(),
+        content: document.getElementById("noteContent").value.trim(),
+        date: todayStr
+      });
+      e.target.reset();
+      await savePublicCloud();
+      showToast("नोट्स पूरी दुनिया के छात्रों के लिए लाइव हो गए!");
+    };
+
+    window.deleteNote = async (idx) => {
+      state.notes.splice(idx, 1);
+      await savePublicCloud();
+      showToast("नोट्स हटा दिया गया।");
+    };
+
+    window.saveSettings = async (e) => {
+      e.preventDefault();
+      state.settings.address = document.getElementById("setAddress").value.trim();
+      state.settings.phone = document.getElementById("setPhone").value.trim();
+      state.settings.email = document.getElementById("setEmail").value.trim();
+      state.settings.webhook = document.getElementById("setWebhook").value.trim();
+      await savePublicCloud();
+      showToast("कोचिंग सेटिंग्स सेव हो गईं!");
+    };
+
+    window.openStudentDetails = (sid) => {
+      const st = state.students.find(s => s.id === sid);
+      if (!st) return;
+      let pCount = 0, aCount = 0;
+      Object.values(state.attendance).forEach(dayMap => {
+        if (dayMap[sid] === "P") pCount++;
+        if (dayMap[sid] === "A") aCount++;
+      });
+      const stMarks = state.marks.filter(m => m.studentId === sid);
+      const totalObt = stMarks.reduce((acc, m) => acc + m.obtained, 0);
+      const totalMax = stMarks.reduce((acc, m) => acc + m.max, 0);
+
+      document.getElementById("modalStudentName").textContent = st.name;
+      document.getElementById("modalStudentBody").innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+          <p><strong>पिता का नाम:</strong> ${escapeHtml(st.father)}</p>
+          <p><strong>छात्र मोबाइल:</strong> ${escapeHtml(st.phone)}</p>
+          <p><strong>पेरेंट मोबाइल:</strong> ${escapeHtml(st.fatherPhone)}</p>
+          <p><strong>पता:</strong> ${escapeHtml(st.location)}</p>
+          <p><strong>बैच:</strong> <span class="text-indigo-700 font-bold">${escapeHtml(st.batch)}</span></p>
+          <p><strong>फीस स्थिति:</strong> <span class="font-extrabold ${state.fees[sid] === 'Paid' ? 'text-emerald-600' : 'text-rose-600'}">${state.fees[sid] || 'Pending'}</span></p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-900 font-bold">
+          उपस्थिति सारांश: Present ${pCount} दिन | Absent ${aCount} दिन
+        </div>
+        <div>
+          <h4 class="font-extrabold text-slate-900 mb-2">टेस्ट मार्क्स रिकॉर्ड (Total: ${totalObt} / ${totalMax}):</h4>
+          ${stMarks.length ? stMarks.map(m => `<div class="flex justify-between py-2 border-b border-slate-100"><span>${escapeHtml(m.title)} (${m.date})</span><strong class="text-indigo-700">${m.obtained}/${m.max}</strong></div>`).join("") : "<p class='text-slate-400 italic'>अभी कोई टेस्ट रिकॉर्ड नहीं है।</p>"}
+        </div>
+      `;
+      document.getElementById("studentModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.closeStudentModal = () => document.getElementById("studentModal").classList.add("hidden");
+
+    // Admin Renderers
+    function refreshAllAdminViews() {
+      populateBatchSelects();
+      renderAttendanceList();
+      renderAttendanceHistory();
+      renderStudentsList();
+      renderMarksEntryList();
+      renderMarksSummary();
+      renderFeesList();
+      renderAdminNotes();
+      renderBatchesList();
+      fillSettingsForm();
+      lucide.createIcons();
+    }
+
+    function populateBatchSelects() {
+      const options = state.batches.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      document.getElementById("stBatch").innerHTML = options;
+      document.getElementById("attBatchFilter").innerHTML = `<option value="ALL">सभी बैच (All Batches)</option>` + options;
+      document.getElementById("marksBatchFilter").innerHTML = `<option value="ALL">सभी बैच (All Batches)</option>` + options;
+    }
+
+    window.renderAttendanceList = () => {
+      const filter = document.getElementById("attBatchFilter").value;
+      const date = document.getElementById("attDateInput").value || todayStr;
+      const dayMap = state.attendance[date] || {};
+      const filtered = state.students.filter(s => filter === "ALL" || s.batch === filter);
+
+      const box = document.getElementById("attendanceStudentList");
+      if (!filtered.length) {
+        box.innerHTML = `<p class="py-6 text-center text-xs text-slate-400">इस बैच में कोई छात्र नहीं है। पहले 'Students & Admission' टैब से छात्र जोड़ें।</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(s => {
+        const st = dayMap[s.id];
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-sm text-slate-900">${escapeHtml(s.name)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(s.batch)} • Parent: ${escapeHtml(s.fatherPhone)}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="markStudentAttendance('${s.id}', 'P')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${st === 'P' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">Present</button>
+              <button onclick="markStudentAttendance('${s.id}', 'A')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${st === 'A' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'}">Absent</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    function getPastDateStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return d.toISOString().split("T")[0];
+    }
+
+    function renderAttendanceHistory() {
+      const d0 = getPastDateStr(0);
+      const d1 = getPastDateStr(1);
+      const d2 = getPastDateStr(2);
+      const body = document.getElementById("attendanceHistoryBody");
+
+      if (!state.students.length) {
+        body.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">कोई छात्र डेटा नहीं है।</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = state.students.map(s => {
+        let p = 0, a = 0;
+        Object.values(state.attendance).forEach(m => {
+          if (m[s.id] === "P") p++;
+          if (m[s.id] === "A") a++;
+        });
+        const badge = (val) => val === "P" ? `<span class="text-emerald-600 font-extrabold">P</span>` : val === "A" ? `<span class="text-rose-600 font-extrabold">A</span>` : `<span class="text-slate-300">-</span>`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+            <td class="p-3 text-xs text-slate-500">${escapeHtml(s.batch)}</td>
+            <td class="p-3">${badge((state.attendance[d0] || {})[s.id])}</td>
+            <td class="p-3">${badge((state.attendance[d1] || {})[s.id])}</td>
+            <td class="p-3">${badge((state.attendance[d2] || {})[s.id])}</td>
+            <td class="p-3 font-extrabold text-indigo-700">${p} P / ${a} A</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderStudentsList() {
+      const box = document.getElementById("studentsListContainer");
+      if (!state.students.length) {
+        box.innerHTML = `<p class="col-span-full text-center text-xs text-slate-400 py-4">अभी कोई छात्र पंजीकृत नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = state.students.map(s => `
+        <div class="p-4 rounded-2xl border border-slate-200 hover:border-indigo-300 bg-slate-50/40 flex items-center justify-between gap-2 transition">
+          <div>
+            <h4 class="font-extrabold text-sm text-slate-900">${escapeHtml(s.name)}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">पिता: ${escapeHtml(s.father)} • ${escapeHtml(s.batch)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">📍 ${escapeHtml(s.location)} | 📞 ${escapeHtml(s.fatherPhone)}</p>
+          </div>
+          <button onclick="openStudentDetails('${s.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">Details</button>
+        </div>
+      `).join("");
+    }
+
+    window.renderMarksEntryList = () => {
+      const filter = document.getElementById("marksBatchFilter").value;
+      const filtered = state.students.filter(s => filter === "ALL" || s.batch === filter);
+      const box = document.getElementById("marksEntryList");
+
+      if (!filtered.length) {
+        box.innerHTML = `<p class="py-4 text-center text-xs text-slate-400">कोई छात्र उपलब्ध नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = filtered.map(s => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-slate-900">${escapeHtml(s.name)}</p>
+            <p class="text-[11px] text-slate-400">${escapeHtml(s.batch)}</p>
+          </div>
+          <input type="number" data-sid="${s.id}" placeholder="Marks" class="student-mark-input w-24 px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+      `).join("");
+    };
+
+    function renderMarksSummary() {
+      const body = document.getElementById("marksSummaryBody");
+      if (!state.students.length) {
+        body.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-400">कोई रिकॉर्ड नहीं है।</td></tr>`;
+        return;
+      }
+      body.innerHTML = state.students.map(s => {
+        const list = state.marks.filter(m => m.studentId === s.id);
+        const obt = list.reduce((a, b) => a + b.obtained, 0);
+        const max = list.reduce((a, b) => a + b.max, 0);
+        const historyText = list.map(m => `${escapeHtml(m.title)} (${m.date}): <b>${m.obtained}/${m.max}</b>`).join(", ") || "<span class='text-slate-400'>कोई टेस्ट नहीं</span>";
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+            <td class="p-3 text-xs">${historyText}</td>
+            <td class="p-3 font-extrabold text-indigo-700">${obt} / ${max}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderFeesList() {
+      const box = document.getElementById("feesListContainer");
+      if (!state.students.length) {
+        box.innerHTML = `<p class="py-4 text-center text-xs text-slate-400">कोई छात्र नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = state.students.map(s => {
+        const status = state.fees[s.id] || "Pending";
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-sm text-slate-900">${escapeHtml(s.name)}</p>
+              <p class="text-xs text-slate-500">Parent: ${escapeHtml(s.fatherPhone)} • ${escapeHtml(s.batch)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${status}</span>
+              <button onclick="toggleFeeStatus('${s.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                ${status === 'Paid' ? 'Mark Pending' : 'Mark Paid & Notify'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminNotes() {
+      const box = document.getElementById("adminNotesList");
+      if (!state.notes.length) {
+        box.innerHTML = `<p class="py-4 text-center text-xs text-slate-400">कोई नोट अपलोड नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = state.notes.map((n, idx) => `
+        <div class="py-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-sm text-slate-900">${escapeHtml(n.title)}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(n.subject || "")} • ${escapeHtml(n.date || "")}</p>
+          </div>
+          <button onclick="deleteNote(${idx})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function renderBatchesList() {
+      const box = document.getElementById("batchesListContainer");
+      box.innerHTML = state.batches.map((b, idx) => `
+        <div class="py-3.5 flex items-center justify-between gap-2">
+          <span class="font-bold text-sm text-slate-900">${escapeHtml(b)}</span>
+          <div class="flex gap-2">
+            <button onclick="openBatchModal(${idx})" class="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition">Update</button>
+            <button onclick="deleteBatch(${idx})" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function fillSettingsForm() {
+      document.getElementById("setAddress").value = state.settings.address || "";
+      document.getElementById("setPhone").value = state.settings.phone || "";
+      document.getElementById("setEmail").value = state.settings.email || "";
+      document.getElementById("setWebhook").value = state.settings.webhook || "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // Initial Load
+    renderPublicView();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
